@@ -22,7 +22,7 @@ During a test that can modify the data in the database, we get the following ste
 - We check the modified value in the database.
 
 If we focus on this last step, which is the one we are interested in, it may be interesting to check it in its entirety.
-There are several ways to do this, which is up to the developers, such as libraries ( Assertj-db, dbunit, ...) or use the DAOs defined in your application.
+There are several ways to do this, which is up to the developers, such as libraries (Assertj-db, dbunit, ...) or use the DAOs defined in your application.
 
 Imagine for example, we have a Currency table with different information and a REST API that allows you to add a currency to this table (available on "http://localhost:8080/currencies" POST). Here is an example of a possible table:
 
@@ -56,7 +56,7 @@ void testCreate() throws IOException {
 }
 ```
 
-And the file currency_create.json:
+And the file `currency_create.json`:
 
 ```json
 {
