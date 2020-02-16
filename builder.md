@@ -27,7 +27,7 @@ private JsonValidator<String> customValidator(){
 }
 
 private List<JsonValidator> customValidators() {
-    LinkedList<JsonValidator> validators = new LinkedList<>();
+    List<JsonValidator> validators = new ArrayList<>();
 
     validators.add(customValidator());
     validators.addAll(DBValidators.defaultDBValidators());
@@ -77,7 +77,7 @@ private JsonValidator<String> customValidator(){
 }
 
 private List<JsonValidator> customValidators() {
-    LinkedList<JsonValidator> validators = new LinkedList<>();
+    List<JsonValidator> validators = new ArrayList<>();
 
     validators.add(customValidator());
     validators.addAll(DBValidators.defaultDBValidators());
@@ -127,7 +127,7 @@ private JsonValidator<String> customValidator(){
 }
 
 private List<JsonValidator> customValidators() {
-    LinkedList<JsonValidator> validators = new LinkedList<>();
+    List<JsonValidator> validators = new ArrayList<>();
 
     validators.add(customValidator());
     validators.addAll(DBMongoValidators.defaultDBValidators());
@@ -192,7 +192,7 @@ private JsonValidator<String> customValidator(){
 }
 
 private List<JsonValidator> customValidators() {
-    LinkedList<JsonValidator> validators = new LinkedList<>();
+    List<JsonValidator> validators = new ArrayList<>();
 
     validators.add(customValidator());
     validators.addAll(DBValidators.defaultDBValidators());
