@@ -1,11 +1,11 @@
-- [Simple assertion](./Simple-assertion.md)
-- [Assertion with column restriction](./Assertion-with-column-restriction.md)
-- [Assertion with ordering](./Assertion-with-ordering.md)
-- [Mapper](./Mapper.md)
-- [Specific types](./Specific-types.md)
-- [Validators](./Validators.md)
-- [Database connection](./Database-connection.md)
-- [Builder](./Builder.md)
+- [[Simple assertion|Simple-assertion]]
+- [[Assertion with column restriction|Assertion-with-column-restriction]]
+- [[Assertion with ordering|Assertion-with-ordering]]
+- [[Mapper|mapper]]
+- [[Specific types|Specific-types]]
+- [[Validators|Validators]]
+- [[Database connection|Database-connection]]
+- [[Builder|builder]]
     
 ## What is JCV-DB ?
 
