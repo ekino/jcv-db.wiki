@@ -81,7 +81,7 @@ This method can therefore work but may generate some issues:
 - Not all values are verified and it may be difficult to identify the fields that have not been verified.
 - If we decide to check the data completely it can take a long time to write and most libraries do not support the so-called special types (Geometry and JSON).
 
-## How does jcv-db can help you ?
+## How can jcv-db help you ?
 
 There are a total of five modules, each of which is useful:
 
