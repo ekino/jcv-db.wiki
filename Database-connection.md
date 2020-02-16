@@ -1,7 +1,6 @@
 ## Database connection
 
-For each of your assertions, you can define a connection to a database, to specify on which database the assertion will be made. If you use the same database for several assertion,
-you should use [Builder](Builder.md) to avoid too high connection number to the same database.
+To specify on which database the assertion will be made you can define a specific connection. If you use the same database for several assertions, you should use the [[Builder|builder]] to avoid too many connections on the same database.
 
 ### JDBC
 
@@ -13,17 +12,16 @@ assertThatQuery("SELECT id, code, label FROM table_test")
 
 ### Cassandra
 
-CQL : 
+CQL: 
 ```java
 assertThatCollection("select * from cassandra_table_type")
      .using(new CassandraDataSource("cassandra_dc_test", "localhost", 5425))
      .isValidAgainst(loadFile("table_currency_expected.json"));
 ```
 
-Query Builder :
+Query Builder:
 ```java
 assertThatCollection(QueryBuilder.selectFrom("cassandratest", "cassandra_table_type").all())
      .using(new CassandraDataSource("cassandra_dc_test", "localhost", 5425))
      .isValidAgainst(loadFile("table_currency_expected.json"));
 ```
-
