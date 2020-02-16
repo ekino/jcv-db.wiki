@@ -1,6 +1,6 @@
 ## Builder
 
-To avoid redefining your configuration at each of your assertions, the library provides you with a builder in each of the modules to be able to configure the assertion class.
+To avoid redefining your configuration on every assertion, the library provides a builder in each of the modules to be able to configure the assertion class.
 
 ### Assertj-db
 
