@@ -1,10 +1,9 @@
-#Assertion with column restriction
 - [Assertj-db](#assertj-db)
 - [JDBC](#jdbc)
 - [MongoDB](#mongodb)
 - [Cassandra](#cassandra)
     
-JCV-DB allows to supports the restriction of the results returned by the different requests and libraries. In the following cases we suppose that we have created the following `table_currency_expected.json` file:
+JCV-DB supports the restriction of the results returned by the different requests and libraries. In the following cases we suppose that we have created the following `table_currency_expected.json` file:
 
 ```json
 [
@@ -50,14 +49,14 @@ assertThatCollection(mongoClient.getDatabase("database-name").getCollection("cur
 
 ### Cassandra
 
-CQL : 
+CQL: 
 ```java
 assertThatCollection("select id, code, label from cassandra_table_type")
      .using(new CassandraDataSource("cassandra_dc_test", "localhost", 5425))
      .isValidAgainst(loadFile("table_currency_expected.json"));
 ```
 
-Query Builder :
+Query Builder:
 ```java
 assertThatCollection(QueryBuilder.selectFrom("cassandratest", "cassandra_table_type").all().columns("id", "code", label))
      .using(new CassandraDataSource("cassandra_dc_test", "localhost", 5425))
