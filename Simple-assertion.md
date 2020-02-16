@@ -1,10 +1,9 @@
-#Simple assertion
 - [Assertj-db](#assertj-db)
 - [JDBC](#jdbc)
 - [MongoDB](#mongodb)
 - [Cassandra](#cassandra)
 
-In the following cases we will suppose that we have created the following file `table_currency_expected.json`:
+In the following cases we will suppose that we have created the following file named `table_currency_expected.json`:
 ```json
 [
     {
@@ -55,13 +54,13 @@ assertThatCollection(mongoClient.getDatabase("database-name").getCollection("cur
 
 ### Cassandra
 
-CQL : 
+CQL: 
 ```java
 assertThatCollection("select * from cassandra_table_type")
      .isValidAgainst(loadFile("table_currency_expected.json"));
 ```
 
-Query Builder :
+Query Builder:
 ```java
 assertThatCollection(QueryBuilder.selectFrom("cassandratest", "cassandra_table_type").all())
      .isValidAgainst(loadFile("table_currency_expected.json"));
