@@ -1,7 +1,4 @@
-#Mapper Configuration
-
-Mappers are classes that allow you to receive the data from the database and transform it into a format that can be used in a JSON file. For each database implemented in the library, there is an already implemented mapper, it is possible for you to modify these existing mappers or create new ones 
-if the desired database is not supported by the library.
+Mappers are classes that allow you to receive the data from the database and transform it into a format that can be used in a JSON file. There is a mapper implemented in each database module. It is possible for you to modify the existing mappers or create new ones if the desired database is not supported by the library.
 
 - [Assertj-db](#assertj-db)
 - [JDBC](#jdbc)
@@ -22,7 +19,7 @@ The assertj-db library already allows us to split the data received into large t
 - NOT_IDENTIFIED
 
 To be able to create a new mapper you have to inherit the class [`AssertJBaseMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-assertj-db/src/main/kotlin/com/ekino/oss/jcv/db/assertj/mapper/AssertJBaseMapper.kt) and override the available methods. By default, the values will be returned in their raw form, without processing.
-In order to use a new mapper in your assertion, you have to util methods available. 
+In order to use a new mapper in your assertion, you must use the utility methods available to you. 
 
 ```java
 Source source = new Source("jdbc://localhost:5432/database-name", "username", "password")
@@ -39,7 +36,7 @@ public class CustomMapper extends AssertJBaseMapper {
 }
 ```
 
-You can rewrite the existing configuration of a mapper as follows : 
+You can rewrite the existing configuration of a mapper as follows: 
 
 ```java
 Source source = new Source("jdbc://localhost:5432/database-name", "username", "password")
@@ -56,7 +53,7 @@ public class CustomMapper extends PostgresMapper {
 }
 ```
 
-The mappers already existing in this module are the following : 
+Here are the predefined mappers available: 
 
 - [`PostgresMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-assertj-db/src/main/kotlin/com/ekino/oss/jcv/db/assertj/mapper/PostgresMapper.kt) for PostgreSQL
 - [`MySQLMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-assertj-db/src/main/kotlin/com/ekino/oss/jcv/db/assertj/mapper/MySQLMapper.kt) for MySQL
@@ -64,7 +61,7 @@ The mappers already existing in this module are the following :
 
 ### JDBC
 
-In jdbc module, we split data in six groups :
+In JDBC module, we split the data in six groups:
 
 - Number
 - Boolean
@@ -90,7 +87,7 @@ public class CustomMapper extends JDBCMapper {
 }
 ```
 
-You can rewrite the existing configuration of a mapper as follows : 
+You can rewrite the existing configuration of a mapper as follows: 
 
 ```java
 assertThatQuery("SELECT * FROM table_test")
@@ -106,7 +103,7 @@ public class CustomMapper extends PostgresMapper {
 }
 ```
 
-The mappers already existing in this module are the following : 
+Here are the predefined mappers available: 
 
 - [`PostgresMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-jdbc/src/main/kotlin/com/ekino/oss/jcv/db/jdbc/mapper/PostgresMapper.kt) for PostgreSQL
 - [`MySQLMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-jdbc/src/main/kotlin/com/ekino/oss/jcv/db/jdbc/mapper/MySQLMapper.kt) for MySQL
@@ -114,7 +111,7 @@ The mappers already existing in this module are the following :
 
 ### MongoDB
 
-For the mongo db module, there is already one defined mapper:  [`MongoMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-mongo/src/main/kotlin/com/ekino/oss/jcv/db/mongo/DbComparatorMongo.kt).
+For the MongoDB module, there is one defined mapper: [`MongoMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-mongo/src/main/kotlin/com/ekino/oss/jcv/db/mongo/DbComparatorMongo.kt).
 To be able to create a new mapping configuration you will need to implement the `TypeMapper` interface. To define a new mapping, you must use the utility methods at your disposal:
 
 ```java
@@ -132,10 +129,10 @@ public class CustomMapper implements TypeMapper {
 
 ### Cassandra
 
-For the mongo db module, there is already one defined mapper:  [`CassandraMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-cassandra/src/main/kotlin/com/ekino/oss/jcv/db/cassandra/CassandraMapper.kt).
+For the Cassandra module, there is one defined mapper: [`CassandraMapper`](https://github.com/ekino/jcv-db/blob/master/jcv-db-cassandra/src/main/kotlin/com/ekino/oss/jcv/db/cassandra/CassandraMapper.kt).
 To be able to create a new configuration you must inherit the class `CassandraMapper` if you want to partially override the existing configuration as follows: 
 
-CQL : 
+CQL: 
 ```java
 assertThatCollection("select * from cassandra_table_type")
      .using(new CassandraDataSource("cassandra_dc_test", "localhost", 5425))
@@ -150,7 +147,7 @@ public class CustomMapper implements CassandraMapper {
 }
 ```
 
-Query Builder :
+Query Builder:
 ```java
 assertThatCollection(QueryBuilder.selectFrom("cassandratest", "cassandra_table_type").all())
      .using(new CassandraDataSource("cassandra_dc_test", "localhost", 5425))
