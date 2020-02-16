@@ -57,16 +57,16 @@ assertThatCollection(mongoClient.getDatabase("database-name").getCollection("cur
 
 ### Cassandra
 
-CQL : 
+CQL: 
 ```java
 assertThatCollection("select *from cassandra_table_type order by label desc")
      .using(new CassandraDataSource("cassandra_dc_test", "localhost", 5425))
      .isValidAgainst(loadFile("table_currency_expected.json"));
 ```
 
-Query Builder :
+Query Builder:
 ```java
 assertThatCollection(QueryBuilder.selectFrom("cassandratest", "cassandra_table_type").all().orderBy("label", ClusteringOrder.DESC))
      .using(new CassandraDataSource("cassandra_dc_test", "localhost", 5425))
      .isValidAgainst(loadFile("table_currency_expected.json"));
-```_
+```
