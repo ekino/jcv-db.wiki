@@ -1,21 +1,20 @@
-#Specific types
 When we use database simple types, it is not too complicated to represent them in a JSON file. The JCV-DB library allows to check the data of more complex fields (user-defined type, geometric, JSON,...)
 
-- [Assertj-db and jdbc modules](#assertj-db-and-jdbc-modules)
+- [Assertj-db and JDBC modules](#assertj-db-and-jdbc-modules)
 - [Cassandra module](#cassandra-module)
 
-### Assertj-db and jdbc modules
+### Assertj-db and JDBC modules
 
-In SQL databases, we can find usage of geometric and json fields. JCV-DB serializes these fields to be able to use them in JSON files.
+In SQL databases, we can find usage of geometric and JSON fields. JCV-DB serializes these fields to be able to use them in JSON files.
 
-#### Json
+#### JSON
 
-The Json fields supported by the library are the following:
-- PostgreSQL : [jsonb and json](https://www.postgresql.org/docs/12/datatype-json.html)
-- MySQL : [json](https://dev.mysql.com/doc/refman/8.0/en/json.html)
-- MSSQL : no json type defined
+The JSON fields supported by the library are the following:
+- PostgreSQL: [JSONB and JSON](https://www.postgresql.org/docs/12/datatype-json.html)
+- MySQL: [JSON](https://dev.mysql.com/doc/refman/8.0/en/json.html)
+- MSSQL: no JSON type defined
 
-Imagine we have following table and datas :
+Imagine we have the following table and data:
 
 ```sql
 CREATE TABLE table_type (
@@ -26,7 +25,7 @@ CREATE TABLE table_type (
 INSERT INTO table_type (id, column_jsonb) VALUES ('6ba548e8-8d44-4cc6-bdda-0fb6f158dbc6', '{"name": "John", "age": 18}')
 ```
 
-We gonna receive from the library :
+JCV-DB will internally understand the inserted data this way:
 
 ```json
 [
@@ -39,7 +38,7 @@ We gonna receive from the library :
     }
 ]
 ```
-#### Types géométriques
+#### Geometrical Types
 
 ##### Postgres 
 
@@ -52,7 +51,7 @@ The library supports the following geometric types ( [doc](https://www.postgresq
 - circle
 - line
 
-Imagine we have the following table and data :
+Imagine we have the following table and data:
 
 ```sql
 CREATE TABLE table_type (
@@ -79,7 +78,7 @@ VALUES (
 );
 ```
 
-JCV-DB will produce this json :
+JCV-DB will internally understand the inserted data this way:
 
 ```json
 [
@@ -121,13 +120,13 @@ JCV-DB will produce this json :
 
 #### MySQL
 
-The library supports the following geometric types :
+The library supports the following geometric types:
 
-- [point et multipoint](https://dev.mysql.com/doc/refman/8.0/en/gis-point-property-functions.html)
-- [linestring et multilinestring](https://dev.mysql.com/doc/refman/8.0/en/gis-linestring-property-functions.html)
-- [polygon et multipolygon](https://dev.mysql.com/doc/refman/8.0/en/gis-polygon-property-functions.html)
+- [point and multipoint](https://dev.mysql.com/doc/refman/8.0/en/gis-point-property-functions.html)
+- [linestring and multilinestring](https://dev.mysql.com/doc/refman/8.0/en/gis-linestring-property-functions.html)
+- [polygon and multipolygon](https://dev.mysql.com/doc/refman/8.0/en/gis-polygon-property-functions.html)
 
-Imagine we have following table and datas :
+Imagine we have the following table and data:
 
 ```mysql
 CREATE TABLE table_type (
@@ -152,7 +151,7 @@ VALUES (
 );
 ```
 
-JCV-DB will produce this json :
+JCV-DB will internally understand the inserted data this way:
 
 ```json
 [
@@ -215,7 +214,7 @@ JCV-DB will produce this json :
 
 #### MSSQL
 
-MSSQL doesn't have specific datatype for geometry but it can create geometry from their WKT representations. The following WKT representations are supported :
+MSSQL does not have specific datatype for geometry but it can create geometry from their WKT representations. The following WKT representations are supported:
 - POINT
 - LINESTRING
 - POLYGON
@@ -246,7 +245,7 @@ VALUES (
 );
 ```
 
-JCV-DB will produce this json :
+JCV-DB will internally understand the inserted data this way:
 
 ```json
 [
@@ -312,16 +311,16 @@ JCV-DB will produce this json :
 
 ### Cassandra module
 
-In cassandra, we can found several particular types which are supported :
+In Cassandra, several particular types which are supported:
 - [map](https://docs.datastax.com/en/dse/6.7/cql/cql/cql_using/useMap.html)
 - [list](https://docs.datastax.com/en/dse/6.7/cql/cql/cql_using/useList.html)
 - [set](https://docs.datastax.com/en/dse/6.7/cql/cql/cql_using/useSet.html)
 - [tuple](https://docs.datastax.com/en/dse/6.7/cql/cql/cql_using/refTupleType.html)
 - [user-defined type](https://docs.datastax.com/en/dse/6.7/cql/cql/cql_using/refUDType.html)
 
-Imagine we have following table and datas :
+Imagine we have the following table and data:
 
-```cassandraql
+```sql
 CREATE TYPE type_test (
     test_field_int int,
     test_field_text text
@@ -355,7 +354,7 @@ INSERT INTO cassandratest.cassandra_table_type (id, map_field, set_field, list_f
 );
 ```
 
-JCV-DB will produce this json:
+JCV-DB will internally understand the inserted data this way:
 
 ```json
 [
